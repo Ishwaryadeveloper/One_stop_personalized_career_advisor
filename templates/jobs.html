@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Jobs - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="listing-section">
+    <div class="listing-header">
+        <h2>Job Opportunities 💼</h2>
+        <p>Explore internships and jobs that match your field of interest.</p>
+    </div>
+
+    <div class="filter-bar">
+        <a href="{{ url_for('jobs') }}" class="filter-chip {% if not selected_field %}active{% endif %}">All</a>
+        {% for field in fields %}
+            <a href="{{ url_for('jobs', field=field['field']) }}"
+               class="filter-chip {% if selected_field == field['field'] %}active{% endif %}">
+                {{ field['field'] }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if jobs %}
+        <div class="listing-grid">
+            {% for job in jobs %}
+            <div class="listing-card job-card">
+                <div class="listing-card-header">
+                    <h3>{{ job['title'] }}</h3>
+                    <span class="badge badge-field">{{ job['field'] }}</span>
+                </div>
+                <p class="listing-detail"><strong>Company:</strong> {{ job['company'] }}</p>
+                <p class="listing-location">📍 {{ job['location'] }}</p>
+                <p class="listing-detail"><strong>Experience:</strong> {{ job['experience_required'] }}</p>
+                <p class="listing-amount">💵 {{ job['salary_range'] }}</p>
+                <a href="{{ job['link'] }}" target="_blank" rel="noopener" class="btn btn-outline btn-small">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">💼</div>
+            <h3>No jobs found</h3>
+            <p>Try selecting a different field.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

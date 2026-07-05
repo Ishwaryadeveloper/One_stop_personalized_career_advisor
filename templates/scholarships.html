@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Scholarships - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="listing-section">
+    <div class="listing-header">
+        <h2>Scholarship Finder 💰</h2>
+        <p>Explore scholarships sorted by upcoming deadlines. Don't miss out!</p>
+    </div>
+
+    {% if scholarships %}
+        <div class="listing-grid">
+            {% for scholarship in scholarships %}
+            <div class="listing-card scholarship-card">
+                <div class="listing-card-header">
+                    <h3>{{ scholarship['name'] }}</h3>
+                    <span class="badge badge-deadline">Deadline: {{ scholarship['deadline'] }}</span>
+                </div>
+                <p class="listing-detail"><strong>Provider:</strong> {{ scholarship['provider'] }}</p>
+                <p class="listing-detail"><strong>Eligibility:</strong> {{ scholarship['eligibility'] }}</p>
+                <p class="listing-amount">💵 {{ scholarship['amount'] }}</p>
+                <a href="{{ scholarship['link'] }}" target="_blank" rel="noopener" class="btn btn-outline btn-small">Apply Now</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">💰</div>
+            <h3>No scholarships available right now</h3>
+            <p>Please check back later.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

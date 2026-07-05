@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}My Recommendations - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="recommendations-section">
+
+    {% if latest_test %}
+        <div class="result-header">
+            <h2>Your Career Recommendations 🎯</h2>
+            <p>Based on your latest aptitude test, here's what suits you best.</p>
+        </div>
+
+        <div class="result-summary-card">
+            <h3>Recommended Field</h3>
+            <p class="result-field">{{ latest_test['recommended_field'] }}</p>
+
+           <div class="score-breakdown">
+    <div class="score-item">
+        <span class="score-label">Analytical</span>
+        <div class="score-bar">
+            <div class="score-fill" data-width="{{ score_percentages.analytical }}"></div>
+        </div>
+        <span class="score-value">{{ latest_test['analytical_score'] }}/15</span>
+    </div>
+
+    <div class="score-item">
+        <span class="score-label">Creative</span>
+        <div class="score-bar">
+            <div class="score-fill" data-width="{{ score_percentages.creative }}"></div>
+        </div>
+        <span class="score-value">{{ latest_test['creative_score'] }}/15</span>
+    </div>
+
+    <div class="score-item">
+        <span class="score-label">Social</span>
+        <div class="score-bar">
+            <div class="score-fill" data-width="{{ score_percentages.social }}"></div>
+        </div>
+        <span class="score-value">{{ latest_test['social_score'] }}/15</span>
+    </div>
+
+    <div class="score-item">
+        <span class="score-label">Technical</span>
+        <div class="score-bar">
+            <div class="score-fill" data-width="{{ score_percentages.technical }}"></div>
+        </div>
+        <span class="score-value">{{ latest_test['technical_score'] }}/15</span>
+    </div>
+
+    <div class="score-item">
+        <span class="score-label">Leadership</span>
+        <div class="score-bar">
+            <div class="score-fill" data-width="{{ score_percentages.leadership }}"></div>
+        </div>
+        <span class="score-value">{{ latest_test['leadership_score'] }}/15</span>
+    </div>
+</div>
+        </div>
+
+        <h3 class="section-title">Suggested Career Paths</h3>
+        <div class="career-cards-grid">
+            {% for career in suggested %}
+            <div class="career-card">
+                <div class="career-icon">💡</div>
+                <h4>{{ career }}</h4>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="recommendation-actions">
+            <a href="{{ url_for('roadmap') }}" class="btn btn-primary">View My Roadmap</a>
+            <a href="{{ url_for('career_test') }}" class="btn btn-outline">Retake Test</a>
+        </div>
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🧭</div>
+            <h2>No Test Results Yet</h2>
+            <p>Take the career aptitude test to get your personalized recommendations.</p>
+            <a href="{{ url_for('career_test') }}" class="btn btn-primary">Take the Test Now</a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Career Aptitude Test - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="test-section">
+    <div class="test-header">
+        <h2>Career Aptitude Test 🧭</h2>
+        <p>Answer honestly — rate each statement from 1 (Strongly Disagree) to 5 (Strongly Agree).</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('career_test') }}" class="test-form">
+
+        <div class="test-category">
+            <h3>🔍 Analytical & Research</h3>
+
+            <div class="test-question">
+                <p>1. I enjoy solving complex problems and puzzles.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="analytical_1" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>2. I like collecting data and finding patterns before deciding.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="analytical_2" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>3. I prefer logical reasoning over intuition when making decisions.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="analytical_3" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="test-category">
+            <h3>🎨 Creative & Design</h3>
+
+            <div class="test-question">
+                <p>4. I enjoy expressing ideas through art, writing, or design.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="creative_1" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>5. I often think of original or unconventional solutions.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="creative_2" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>6. I enjoy imagining how things could look or feel different.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="creative_3" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="test-category">
+            <h3>🤝 Social & Communication</h3>
+
+            <div class="test-question">
+                <p>7. I enjoy helping others solve their personal or academic problems.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="social_1" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>8. I feel comfortable speaking in front of groups.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="social_2" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>9. I build relationships with new people easily.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="social_3" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="test-category">
+            <h3>⚙️ Technical & Engineering</h3>
+
+            <div class="test-question">
+                <p>10. I enjoy understanding how machines or systems work.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="technical_1" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>11. I like building, coding, or fixing things hands-on.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="technical_2" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>12. I am comfortable working with numbers, formulas, or technology.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="technical_3" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="test-category">
+            <h3>🏆 Leadership & Management</h3>
+
+            <div class="test-question">
+                <p>13. I naturally take charge when working in a group.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="leadership_1" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>14. I enjoy planning, organizing, and delegating tasks.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="leadership_2" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="test-question">
+                <p>15. I am confident making decisions that affect a team.</p>
+                <div class="rating-scale">
+                    {% for i in range(1, 6) %}
+                    <label class="rating-option">
+                        <input type="radio" name="leadership_3" value="{{ i }}" required>
+                        <span>{{ i }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Submit & See My Results</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Colleges - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="listing-section">
+    <div class="listing-header">
+        <h2>Explore Colleges 🎓</h2>
+        <p>Find the right college based on courses, location, and rankings.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('colleges') }}" class="search-bar">
+        <input type="text" name="search" placeholder="Search by name, location, or course..." value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+            <a href="{{ url_for('colleges') }}" class="btn btn-outline">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if colleges %}
+        <div class="listing-grid">
+            {% for college in colleges %}
+            <div class="listing-card">
+                <div class="listing-card-header">
+                    <h3>{{ college['name'] }}</h3>
+                    <span class="badge badge-rank">Rank #{{ college['ranking'] }}</span>
+                </div>
+                <p class="listing-location">📍 {{ college['location'] }}</p>
+                <p class="listing-detail"><strong>Courses:</strong> {{ college['courses_offered'] }}</p>
+                <p class="listing-detail"><strong>Fees Range:</strong> {{ college['fees_range'] }}</p>
+                <a href="{{ college['website'] }}" target="_blank" rel="noopener" class="btn btn-outline btn-small">Visit Website</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>No colleges found</h3>
+            <p>Try a different search term.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

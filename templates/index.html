@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Home - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your Future, <span class="highlight">Personalized.</span></h1>
+        <p class="hero-subtitle">
+            Discover the right career path, colleges, scholarships, and jobs —
+            all tailored to who you are.
+        </p>
+        <div class="hero-buttons">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2 class="section-title">Everything You Need in One Place</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <h3>Career Aptitude Test</h3>
+            <p>Take our quick assessment to discover careers that match your strengths and interests.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎓</div>
+            <h3>College Explorer</h3>
+            <p>Browse top colleges, compare courses, fees, and rankings to find your best fit.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Scholarship Finder</h3>
+            <p>Never miss a scholarship opportunity with our curated, deadline-sorted list.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Job Opportunities</h3>
+            <p>Explore internships and jobs filtered by your field of interest.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>Career Roadmap</h3>
+            <p>Get a clear, step-by-step plan from where you are to where you want to be.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👤</div>
+            <h3>Personal Profile</h3>
+            <p>Keep your academic and personal details in one place for tailored suggestions.</p>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Create an Account</h4>
+            <p>Sign up and build your profile in minutes.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Take the Test</h4>
+            <p>Answer a few questions about your interests and skills.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Get Recommendations</h4>
+            <p>Receive personalized career, college, and job suggestions.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Follow Your Roadmap</h4>
+            <p>Use your custom roadmap to achieve your goals step by step.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Ready to plan your future?</h2>
+    <p>Join thousands of students discovering the right path for them.</p>
+    {% if not session.get('user_id') %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Start Now — It's Free</a>
+    {% endif %}
+</section>
+{% endblock %}

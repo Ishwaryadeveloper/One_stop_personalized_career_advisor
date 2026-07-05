@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}My Profile - Career & Education Advisor{% endblock %}
+
+{% block content %}
+<section class="profile-section">
+    <div class="profile-card">
+        <div class="profile-header">
+            <h2>My Profile 📝</h2>
+            <p>Keep your details updated for better personalized recommendations.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('profile') }}" class="profile-form">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="10" max="100"
+                           value="{{ profile['age'] if profile else '' }}" placeholder="e.g. 18">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           value="{{ profile['phone'] if profile else '' }}" placeholder="e.g. 9876543210">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="education_level">Current Education Level</label>
+                    <select id="education_level" name="education_level">
+                        <option value="">Select Level</option>
+                        {% set current_level = profile['education_level'] if profile else '' %}
+                        <option value="10th" {% if current_level == '10th' %}selected{% endif %}>10th Grade</option>
+                        <option value="12th" {% if current_level == '12th' %}selected{% endif %}>12th Grade</option>
+                        <option value="Undergraduate" {% if current_level == 'Undergraduate' %}selected{% endif %}>Undergraduate</option>
+                        <option value="Postgraduate" {% if current_level == 'Postgraduate' %}selected{% endif %}>Postgraduate</option>
+                        <option value="Graduated" {% if current_level == 'Graduated' %}selected{% endif %}>Graduated</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="stream">Stream / Major</label>
+                    <input type="text" id="stream" name="stream"
+                           value="{{ profile['stream'] if profile else '' }}" placeholder="e.g. Science, Commerce, CSE">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location (City, State)</label>
+                <input type="text" id="location" name="location"
+                       value="{{ profile['location'] if profile else '' }}" placeholder="e.g. Trichy, Tamil Nadu">
+            </div>
+
+            <div class="form-group">
+                <label for="interests">Interests</label>
+                <input type="text" id="interests" name="interests"
+                       value="{{ profile['interests'] if profile else '' }}"
+                       placeholder="e.g. Coding, Design, Public Speaking">
+                <small>Separate multiple interests with commas</small>
+            </div>
+
+            <div class="form-group">
+                <label for="skills">Skills</label>
+                <input type="text" id="skills" name="skills"
+                       value="{{ profile['skills'] if profile else '' }}"
+                       placeholder="e.g. Python, Communication, Leadership">
+                <small>Separate multiple skills with commas</small>
+            </div>
+
+            <div class="form-group">
+                <label for="bio">Short Bio</label>
+                <textarea id="bio" name="bio" rows="4" placeholder="Tell us a bit about yourself...">{{ profile['bio'] if profile else '' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Save Profile</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
