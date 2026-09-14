@@ -74,7 +74,16 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">Save Profile</button>
+  
         </form>
+       <form method="POST" action="{{ url_for('delete_profile') }}">
+    <button type="submit" class="btn btn-danger"
+            onclick="return confirm('Are you sure you want to delete your profile?');">
+        Delete Profile
+    </button>
+</form>
+
+</form>
     </div>
 </section>
 {% endblock %}

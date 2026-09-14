@@ -1,10 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash, g
+from flask import Flask, render_template, request, redirect, url_for, session, flash, g, jsonify
 import sqlite3
 import os
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 from datetime import datetime
-
 app = Flask(__name__)
 app.secret_key = "career_advisor_secret_key_change_this_in_production"
 
@@ -323,6 +322,197 @@ def profile():
     profile_data = db.execute("SELECT * FROM profiles WHERE user_id = ?", (session["user_id"],)).fetchone()
     return render_template("profile.html", profile=profile_data)
 
+@app.route("/profile/delete", methods=["POST"])
+@login_required
+def delete_profile():
+    db = get_db()
+
+    try:
+        db.execute(
+            "DELETE FROM profiles WHERE user_id = ?",
+            (session["user_id"],)
+        )
+        db.commit()
+        flash("Profile deleted successfully.", "success")
+
+    except Exception:
+        db.rollback()
+        flash("Unable to delete profile.", "danger")
+
+    return redirect(url_for("profile"))
+
+
+@app.route("/api/profile", methods=["GET"])
+@login_required
+def api_get_profile():
+    db = get_db()
+
+    profile = db.execute(
+        "SELECT * FROM profiles WHERE user_id = ?",
+        (session["user_id"],)
+    ).fetchone()
+
+    if not profile:
+        return jsonify({
+            "success": False,
+            "message": "Profile not found"
+        }), 404
+
+    return jsonify({
+        "success": True,
+        "profile": {
+            "id": profile["id"],
+            "user_id": profile["user_id"],
+            "age": profile["age"],
+            "education_level": profile["education_level"],
+            "stream": profile["stream"],
+            "interests": profile["interests"],
+            "skills": profile["skills"],
+            "location": profile["location"],
+            "phone": profile["phone"],
+            "bio": profile["bio"]
+        }
+    }), 200
+
+
+@app.route("/api/profile", methods=["POST"])
+@login_required
+def api_create_profile():
+    data = request.get_json()
+    if not data.get("age"):
+        return jsonify({
+            "success": False,
+            "message": "Age is required"
+        }), 400
+
+    if not data.get("education_level"):
+        return jsonify({
+            "success": False,
+            "message": "Education level is required"
+        }), 400
+
+    if not data.get("stream"):
+        return jsonify({
+            "success": False,
+            "message": "Stream is required"
+        }), 400
+
+    if not data.get("skills"):
+        return jsonify({
+            "success": False,
+            "message": "Skills are required"
+        }), 400
+
+    db = get_db()
+
+    existing = db.execute(
+        "SELECT * FROM profiles WHERE user_id = ?",
+        (session["user_id"],)
+    ).fetchone()
+
+    if existing:
+        return jsonify({
+            "success": False,
+            "message": "Profile already exists. Use PUT to update it."
+        }), 409
+
+    db.execute("""
+        INSERT INTO profiles
+        (user_id, age, education_level, stream, interests, skills, location, phone, bio)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (
+        session["user_id"],
+        data.get("age"),
+        data.get("education_level"),
+        data.get("stream"),
+        data.get("interests"),
+        data.get("skills"),
+        data.get("location"),
+        data.get("phone"),
+        data.get("bio")
+    ))
+
+    db.commit()
+
+    return jsonify({
+        "success": True,
+        "message": "Profile created successfully"
+    }), 201
+
+@app.route("/api/profile", methods=["PUT"])
+@login_required
+def api_update_profile():
+    data = request.get_json()
+
+    if not data:
+        return jsonify({
+            "success": False,
+            "message": "JSON data is required"
+        }), 400
+
+    db = get_db()
+
+    existing = db.execute(
+        "SELECT * FROM profiles WHERE user_id = ?",
+        (session["user_id"],)
+    ).fetchone()
+
+    if not existing:
+        return jsonify({
+            "success": False,
+            "message": "Profile not found"
+        }), 404
+
+    db.execute("""
+        UPDATE profiles
+        SET age=?, education_level=?, stream=?, interests=?,
+            skills=?, location=?, phone=?, bio=?
+        WHERE user_id=?
+    """, (
+        data.get("age"),
+        data.get("education_level"),
+        data.get("stream"),
+        data.get("interests"),
+        data.get("skills"),
+        data.get("location"),
+        data.get("phone"),
+        data.get("bio"),
+        session["user_id"]
+    ))
+
+    db.commit()
+
+    return jsonify({
+        "success": True,
+        "message": "Profile updated successfully"
+    }), 200
+
+@app.route("/api/profile", methods=["DELETE"])
+@login_required
+def api_delete_profile():
+    db = get_db()
+
+    existing = db.execute(
+        "SELECT * FROM profiles WHERE user_id = ?",
+        (session["user_id"],)
+    ).fetchone()
+
+    if not existing:
+        return jsonify({
+            "success": False,
+            "message": "Profile not found"
+        }), 404
+
+    db.execute(
+        "DELETE FROM profiles WHERE user_id = ?",
+        (session["user_id"],)
+    )
+    db.commit()
+
+    return jsonify({
+        "success": True,
+        "message": "Profile deleted successfully"
+    }), 200
 
 @app.route("/career_test", methods=["GET", "POST"])
 @login_required
@@ -471,7 +661,23 @@ def roadmap():
 
     return render_template("roadmap.html", latest_test=latest_test, steps=steps)
 
+# ---------------------------
+# Error Handling
+# ---------------------------
+@app.errorhandler(404)
+def page_not_found(error):
+    return jsonify({
+        "success": False,
+        "message": "Page or API endpoint not found"
+    }), 404
 
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    return jsonify({
+        "success": False,
+        "message": "Internal server error"
+    }), 500
 # ---------------------------
 # Run App
 # ---------------------------
